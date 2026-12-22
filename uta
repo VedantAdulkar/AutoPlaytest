@@ -1,0 +1,20 @@
+#!/usr/bin/env sh
+# macOS/Linux/Git-Bash shortcut; same commands as uta.cmd
+set -e
+cd "$(dirname "$0")"
+case "${1:-}" in
+  "") exec docker compose run --rm uta npm run env:list ;;
+  build) exec docker compose --profile console build ;;
+  console) docker compose --profile console up -d --build --force-recreate --remove-orphans console && echo "Test console: http://localhost:3000" ;;
+  console-down) exec docker compose --profile console stop console ;;
+  console-logs) exec docker compose --profile console logs --tail 100 console ;;
+  cleanup-old)
+    docker compose --profile console up -d --remove-orphans console
+    docker image rm ui-test-agent-mcp:local >/dev/null 2>&1 || true
+    rm -rf claude-config docker/mcp.Dockerfile docker/mcp-entrypoint.sh src/run/mcp-check.ts src/run/mcp-secrets.ts .mcp.json .auth/mcp-secrets.env \
+      .claude/commands/run-cases.md .claude/commands/new-case.md .claude/commands/add-env.md .claude/agents/ui-test-executor.md
+    echo "Old Claude Code mode removed. Run tests with: ./uta console" ;;
+  shell) exec docker compose run --rm uta bash ;;
+  login) shift; exec docker compose --profile login run --rm --service-ports login "$@" ;;
+  *) exec docker compose run --rm uta npm run "$@" ;;
+esac

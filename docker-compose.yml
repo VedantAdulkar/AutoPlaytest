@@ -1,0 +1,51 @@
+# Everything runs in containers; your machine needs only Docker Desktop.
+#   uta  : all npm scripts (env:list, auth:setup, cases:*, test, report ...)
+#   login: manual-sso logins, browser shown at http://localhost:6081/vnc.html
+#   console: web test console on http://localhost:3000 (paste cases, press Run)
+# Shortcuts: uta.cmd / ./uta (see README).
+
+x-common: &common
+  build: .
+  image: ui-test-agent:local
+  working_dir: /app
+  init: true
+  ipc: host
+  env_file:
+    - path: .env
+      required: false
+  environment:
+    UTA_USER: ${USERNAME:-${USER:-unknown}}
+  volumes:
+    - .:/app
+    - node_modules:/app/node_modules   # keep Linux node_modules inside Docker
+
+services:
+  uta:
+    <<: *common
+
+  login:
+    <<: *common
+    profiles: ["login"]
+    entrypoint: ["/usr/local/bin/login-entrypoint.sh"]
+    ports:
+      - "127.0.0.1:6081:6080"          # only reachable from this computer
+    stdin_open: true
+    tty: true
+
+  console:
+    # Test console: web page on http://localhost:3000 with the live browser built in.
+    # Runs Claude Code headless inside the container (needs CLAUDE_CODE_OAUTH_TOKEN in .env).
+    <<: *common
+    profiles: ["console"]
+    entrypoint: ["/usr/local/bin/console-entrypoint.sh"]
+    shm_size: "1gb"
+    environment:
+      UTA_USER: ${USERNAME:-${USER:-unknown}}
+      HOME: /tmp/home
+    ports:
+      - "127.0.0.1:3000:3000"          # the console page (this computer only)
+      - "127.0.0.1:6080:6080"          # live browser view, embedded in the page
+    restart: unless-stopped
+
+volumes:
+  node_modules:
