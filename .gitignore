@@ -1,0 +1,18 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.auth/*
+!.auth/.gitkeep
+results/*
+!results/.gitkeep
+test-results/
+playwright-report/
+.playwright-mcp/
+docker/certs/*.crt
+
+# local Claude Code settings
+.claude/
+.mcp.json
+config/environments.console.yaml
+cases/console/

@@ -1,0 +1,44 @@
+{
+  "name": "ui-test-agent",
+  "version": "0.1.0",
+  "description": "Application-agnostic UI test automation with Playwright + Claude Code",
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "env:list": "tsx src/cli/env-list.ts",
+    "env:check": "tsx src/cli/env-check.ts",
+    "env:example": "tsx src/cli/env-example.ts",
+    "auth:setup": "tsx src/auth/setup.ts",
+    "selftest:phase1": "tsx src/cli/selftest-phase1.ts",
+    "cases:lint": "tsx src/cli/cases-lint.ts",
+    "cases:import": "tsx src/import/cli.ts",
+    "selftest:phase2": "tsx src/cli/selftest-phase2.ts",
+    "selftest": "npm run -s selftest:phase1 && npm run -s selftest:phase2 && npm run -s selftest:phase3 && npm run -s selftest:console",
+    "run:plan": "tsx src/run/plan.ts",
+    "run:record": "tsx src/run/record.ts",
+    "run:finish": "tsx src/run/finish.ts",
+    "selftest:phase3": "tsx src/cli/selftest-phase3.ts",
+    "selftest:console": "tsx src/cli/selftest-console.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@playwright/test": "1.66.1",
+    "csv-parse": "^7.0.3",
+    "dotenv": "^18.0.10",
+    "exceljs": "^4.4.0",
+    "gray-matter": "^4.0.3",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}
