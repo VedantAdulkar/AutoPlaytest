@@ -1,0 +1,44 @@
+# All test environments. Add a new one here, then put the
+# credential VALUES in .env. Run `npm run env:check` after editing.
+#
+# auth.type:
+#   none          - app needs no login
+#   form          - username/password form; `npm run auth:setup` logs in and saves the session
+#   manual-sso    - OTP / SSO / captcha; a headed browser opens, you log in by hand, session is saved
+#   storage-state - you provide .auth/<env>-<role>.json yourself (e.g. exported from another tool)
+#
+# Users are referenced by ROLE in test cases (role: primary). Only env var NAMES live here.
+
+defaultEnv: demo
+
+environments:
+  demo:
+    name: "TodoMVC demo (self-test)"
+    baseUrl: "https://demo.playwright.dev/todomvc"
+    loginPath: "/"
+    auth:
+      type: none
+      users: {}
+    allowMutations: true
+    isProduction: false
+    timeouts: { navigation: 30000, element: 15000, slowLoad: 60000 }
+
+  uat:
+    name: "UAT (example - replace with your app)"
+    baseUrl: "https://uat.example.com"
+    loginPath: "/login"
+    auth:
+      type: form
+      # Optional. If omitted, the login script finds fields by label/type and the
+      # button by role (Login / Log in / Sign in / Submit).
+      # form:
+      #   username: "#username"        # CSS or label text, e.g. "label=User ID"
+      #   password: "#password"
+      #   submit: "role=button[name=Login]"
+      #   successUrl: "/dashboard"     # URL fragment that proves login worked
+      users:
+        primary:      { usernameVar: UAT_PRIMARY_USER, passwordVar: UAT_PRIMARY_PASS }
+        unauthorized: { usernameVar: UAT_UNAUTH_USER,  passwordVar: UAT_UNAUTH_PASS }
+    allowMutations: true
+    isProduction: false
+    timeouts: { navigation: 30000, element: 15000, slowLoad: 60000 }
