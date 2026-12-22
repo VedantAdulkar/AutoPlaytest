@@ -1,0 +1,33 @@
+# How `npm run cases:import -- <file.xlsx|.csv>` reads tester spreadsheets.
+# Each field lists accepted column headers (case-insensitive, first match wins).
+sheet: null            # sheet name; null = first sheet (xlsx only)
+headerRow: 1           # row number holding the column headers
+mode: auto             # one-row   = one row per case (steps/expected are multi-line cells)
+                       # multi-row = a case continues on following rows while ID and Title are blank
+                       # auto      = multi-row if any row has blank ID and Title but has steps
+columns:
+  id:            ["Test Case ID", "TC ID", "TC_ID", "Case ID", "ID"]
+  title:         ["Title", "Test Case Title", "Test Case Name", "Test Scenario", "Scenario", "Summary"]
+  suite:         ["Suite", "Module", "Feature", "Area"]
+  tags:          ["Tags", "Labels"]
+  priority:      ["Priority", "Severity"]
+  role:          ["Role", "User Role", "User"]
+  mutates:       ["Mutates", "Changes Data", "Modifies Data"]
+  preconditions: ["Preconditions", "Pre-conditions", "Pre Conditions", "Prerequisites"]
+  steps:         ["Steps", "Test Steps", "Step", "Action", "Actions"]
+  expected:      ["Expected", "Expected Result", "Expected Results", "Expected Outcome"]
+  data:          ["Data File"]
+  notes:         ["Notes", "Remarks", "Comments", "Test Data"]
+defaults:
+  suite: imported
+  priority: medium
+  role: none
+priorityMap:           # spreadsheet value (lower-case) -> high | medium | low
+  p1: high
+  p2: medium
+  p3: low
+  critical: high
+  major: high
+  minor: low
+  blocker: high
+truthy: ["y", "yes", "true", "1"]

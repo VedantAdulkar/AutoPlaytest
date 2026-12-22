@@ -1,0 +1,8 @@
+{
+  "newTodo": "Buy milk",
+  "secondTodo": "Pay electricity bill",
+  "counter": {
+    "oneItem": "1 item left",
+    "twoItems": "2 items left"
+  }
+}
